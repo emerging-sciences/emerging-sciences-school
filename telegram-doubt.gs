@@ -4,7 +4,7 @@ function doPost(e) {
   if (count >= 10) return reply(false);
   cache.put('n', String(count + 1), 60);
   var p = PropertiesService.getScriptProperties(), d = JSON.parse(e.postData.contents);
-  var msg = 'New doubt\nName: ' + String(d.name || '-').slice(0, 60) + '\nClass: ' + String(d.cls || '-').slice(0, 20) + '\n\n' + String(d.text || '').slice(0, 800);
+  var msg = 'New doubt\nName: ' + String(d.name || '-').slice(0, 60) + '\nReply to: ' + String(d.contact || 'not given').slice(0, 80) + '\nClass: ' + String(d.cls || '-').slice(0, 20) + '\n\n' + String(d.text || '').slice(0, 800);
   var data = { chat_id: p.getProperty('CHAT_ID') };
   var method = 'sendMessage';
   if (d.photo && d.photo.length < 4000000) {

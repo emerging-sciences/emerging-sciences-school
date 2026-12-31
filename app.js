@@ -134,7 +134,7 @@ $("#dSend").addEventListener("click", async () => {
   if (typeof DOUBT_URL === "undefined" || !DOUBT_URL) return say("Please use Telegram.");
   $("#dSend").disabled = true; say("Sending…");
   try {
-    const body = JSON.stringify({ name: $("#dName").value.trim(), cls: $("#dClass").value.trim(), text, photo: file ? await shrink(file) : "" });
+    const body = JSON.stringify({ name: $("#dName").value.trim(), contact: $("#dContact").value.trim(), cls: $("#dClass").value.trim(), text, photo: file ? await shrink(file) : "" });
     const res = await (await fetch(DOUBT_URL, { method: "POST", body })).json();
     if (!res.ok) throw 0;
     say("Your doubt has been sent."); $("#dText").value = ""; $("#dPhoto").value = "";
