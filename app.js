@@ -118,6 +118,8 @@ function render() {
 $("#app").addEventListener("click", e => { const el = e.target.closest("[data-mock]"); if (el) { e.preventDefault(); quiz(mocks[el.dataset.mock]); } });
 addEventListener("hashchange", () => { render(); scrollTo(0,0); });
 render();
+// Subjects/streams ko catalog.json se badla ja sakta hai (app bhi yahi file padhti hai).
+fetch("catalog.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(c => { if (c) { Object.assign(SUBJECTS, c.subjects); Object.assign(STREAMS, c.streams); render(); } }).catch(() => {});
 const shrink = file => new Promise((ok, bad) => {
   const img = new Image(), url = URL.createObjectURL(file);
   img.onload = () => {
